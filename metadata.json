@@ -1,0 +1,6 @@
+{
+  "name": "ClearSpend",
+  "description": "ClearSpend — Offline-first personal finance, daily expense tracker, friends ledger, budgets, and analytics. Made by Vasant.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

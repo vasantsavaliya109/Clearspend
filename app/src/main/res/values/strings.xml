@@ -1,0 +1,27 @@
+<resources>
+    <string name="app_name">ClearSpend</string>
+    <string name="app_tagline">Your Money. Your Friends. Your Clarity.</string>
+    <string name="made_by_creator">Made by Vasant</string>
+    <string name="developer_full_name">Vasant Savaliya</string>
+    <string name="github_repo_url">https://github.com/vasantsavaliya109/Clearspend</string>
+    <string name="view_source_github">View Source Code on GitHub</string>
+    <string name="nav_home">Home</string>
+    <string name="nav_expenses">Expenses</string>
+    <string name="nav_friends">Friends</string>
+    <string name="nav_insights">Insights</string>
+    <string name="nav_more">More</string>
+    <string name="quick_add_expense">Add Expense</string>
+    <string name="quick_add_income">Add Income</string>
+    <string name="quick_give_money">Give Money to Friend</string>
+    <string name="quick_receive_money">Receive Money from Friend</string>
+    <string name="quick_record_settlement">Record Settlement</string>
+    <string name="label_they_owe_you">They Owe You</string>
+    <string name="label_you_owe_them">You Owe Them</string>
+    <string name="label_settled">Settled</string>
+    <string name="label_no_pending_balance">No Pending Balance</string>
+    <string name="cd_quick_add">Open Quick Add Menu</string>
+    <string name="cd_more_options">More options</string>
+    <string name="cd_back">Navigate back</string>
+    <string name="cd_search">Global search</string>
+    <string name="cd_calendar">Calendar view</string>
+</resources>
