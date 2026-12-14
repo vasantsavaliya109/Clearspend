@@ -22,7 +22,7 @@
 
 | Home Dashboard | Daily Expenses | Friends Ledger | Insights & Analytics |
 | :---: | :---: | :---: | :---: |
-| <img src="Screenshot/screen1.jpg" width="200" alt="ClearSpend Home Dashboard"/> | <img src="Screenshot/screen2.jpg" width="200" alt="Daily Expense Tracker"/> | <img src="Screenshot/screen3.jpg" width="200" alt="Friends Borrowing Lending Ledger"/> | <img src="Screenshot/screen4.jpg" width="200" alt="Expense Analytics & Charts" /> | <img src="Screenshot/screent.jpg" width="200" alt="about"/> |
+| <img src="Screenshot/Screen1.jpg" width="200" alt="ClearSpend Home Dashboard"/> | <img src="Screenshot/Screen2.jpg" width="200" alt="Daily Expense Tracker"/> | <img src="Screenshot/Screen3.jpg" width="200" alt="Friends Borrowing Lending Ledger"/> | <img src="Screenshot/Screen4.jpg" width="200" alt="Expense Analytics & Charts" /> | <img src="Screenshot/Screen5.jpg" width="200" alt="about"/> |
 
 ---
 
