@@ -1,4 +1,3 @@
-
 name: Build ClearSpend Release APK
 
 on:
@@ -7,7 +6,7 @@ on:
   workflow_dispatch:
 
 permissions:
-  contents: write # GitHub Release બનાવવા માટે જરૂરી પરમિશન
+  contents: write
 
 jobs:
   build:
@@ -31,7 +30,7 @@ jobs:
       run: chmod +x gradlew
 
     - name: 5. Build Release APK
-      run: ./gradlew assembleRelease
+      run: ./gradlew assembleRelease -Pandroid.injected.signing.store.file=$PWD/my-upload-key.jks -Pandroid.injected.signing.store.password=android -Pandroid.injected.signing.key.alias=upload -Pandroid.injected.signing.key.password=android
 
     - name: 6. Upload to GitHub Releases
       uses: softprops/action-gh-release@v2
