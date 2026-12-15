@@ -1,16 +1,20 @@
-name: Build Release APK
+
+name: Build ClearSpend Release APK
 
 on:
   push:
-    branches: [ "main", "master" ]
-  workflow_dispatch: # આનાથી તમે GitHub પર બટન દબાવીને પણ મેન્યુઅલી APK બનાવી શકો છો
+    branches: [ "main" ]
+  workflow_dispatch:
+
+permissions:
+  contents: write # GitHub Release બનાવવા માટે જરૂરી પરમિશન
 
 jobs:
   build:
     runs-on: ubuntu-latest
 
     steps:
-    - name: 1. Checkout Code
+    - name: 1. Checkout ClearSpend Code
       uses: actions/checkout@v4
 
     - name: 2. Set up JDK 17
@@ -19,25 +23,20 @@ jobs:
         java-version: '17'
         distribution: 'temurin'
 
-    - name: 3. Grant execute permission for gradlew
+    - name: 3. Create Keystore (my-upload-key.jks)
+      run: |
+        keytool -genkey -v -keystore my-upload-key.jks -alias upload -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Vasant Savaliya, OU=Dev, O=ClearSpend, L=Ahmedabad, ST=Gujarat, C=IN"
+
+    - name: 4. Grant execute permission for gradlew
       run: chmod +x gradlew
 
-    - name: 4. Build Release APK
+    - name: 5. Build Release APK
       run: ./gradlew assembleRelease
 
-    - name: 5. Sign APK (જેથી ફોનમાં સરળતાથી ઇન્સ્ટોલ થાય)
-      uses: r0adkll/sign-android-release@v1
-      id: sign_app
+    - name: 6. Upload to GitHub Releases
+      uses: softprops/action-gh-release@v2
       with:
-        releaseDirectory: app/build/outputs/apk/release
-        signingKeyBase64: ${{ secrets.SIGNING_KEY }}
-        alias: ${{ secrets.ALIAS }}
-        keyStorePassword: ${{ secrets.KEY_STORE_PASSWORD }}
-        keyPassword: ${{ secrets.KEY_PASSWORD }}
-      continue-on-error: true # જો Keystore ન નાખ્યું હોય તો પણ પ્રોસેસ અટકે નહીં
-
-    - name: 6. Upload APK to GitHub
-      uses: actions/upload-artifact@v4
-      with:
-        name: My-Release-App
-        path: app/build/outputs/apk/release/*.apk
+        tag_name: v1.1.0
+        name: ClearSpend v1.1.0 (Release APK)
+        body: "Official Release APK for ClearSpend Personal Finance & Friends Ledger."
+        files: app/build/outputs/apk/release/*.apk
